@@ -241,32 +241,35 @@ body {
 .card-angry { background-color: var(--color-angry); }
 .card-neutral { background-color: var(--color-neutral); }
 
-/* Hidden Admin Trigger Button */
+/* Hidden Admin Trigger Button - Small transparent logo at the top left */
 .admin-trigger {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: rgba(255, 255, 255, 0.6);
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    cursor: pointer;
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: transparent;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    color: #1e3a8a;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    opacity: 0.3;
-    transition: opacity 0.3s, background 0.3s, transform 0.3s;
-    backdrop-filter: blur(4px);
+    opacity: 0.15; /* Transparent color */
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.3s, background 0.3s;
     z-index: 10;
 }
 
 .admin-trigger:hover {
-    opacity: 1;
-    background: var(--white);
-    transform: rotate(45deg);
+    opacity: 0.85;
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(1.05);
+}
+
+.admin-trigger svg {
+    width: 32px;
+    height: 32px;
 }
 
 /* FEEDBACK / CONFETTI OVERLAY */
