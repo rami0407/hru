@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كيف تشعر اليوم؟ 😊</title>
+    <!-- Google Fonts for friendly Arabic styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- MAIN STUDENT CONTAINER -->
+    <main class="student-view" id="studentView">
+        <header class="app-header">
+            <div class="sun-icon">☀️</div>
+            <h1 class="bounce-text">صباح الخير يا بطل!</h1>
+            <p class="subtitle">كيف تشعر اليوم؟ اضغط على الإيموجي الذي يمثلك:</p>
+        </header>
+
+        <!-- Emojis Grid (populated by JS) -->
+        <section class="emojis-grid" id="emojisGrid"></section>
+
+        <!-- Admin Hidden Access -->
+        <button class="admin-trigger" id="adminTrigger" aria-label="لوحة التحكم" title="لوحة التحكم">
+            ⚙️
+        </button>
+    </main>
+
+    <!-- CONFETTI & FEEDBACK OVERLAY -->
+    <div class="feedback-overlay" id="feedbackOverlay">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="feedback-card">
+            <div class="selected-emoji-display" id="selectedEmojiDisplay">😊</div>
+            <h2 class="encouragement-text" id="encouragementText">يومك سعيد يا بطل!</h2>
+            <div class="success-checkmark">
+                <div class="check-icon">✓</div>
+            </div>
+            <p class="countdown-text">جاهز للطالب التالي خلال <span id="countdownTimer">3</span>...</p>
+            <button class="skip-btn" id="skipBtn">التالي ➔</button>
+        </div>
+    </div>
+
+    <!-- ADMIN PIN MODAL -->
+    <div class="pin-modal" id="pinModal">
+        <div class="pin-card">
+            <h3>منطقة المعلمين 🔒</h3>
+            <p>الرجاء إدخال رمز المرور للدخول:</p>
+            <div class="pin-display" id="pinDisplay">••••</div>
+            
+            <div class="pin-pad">
+                <button class="pin-btn">1</button>
+                <button class="pin-btn">2</button>
+                <button class="pin-btn">3</button>
+                <button class="pin-btn">4</button>
+                <button class="pin-btn">5</button>
+                <button class="pin-btn">6</button>
+                <button class="pin-btn">7</button>
+                <button class="pin-btn">8</button>
+                <button class="pin-btn">9</button>
+                <button class="pin-btn clear-btn" id="pinClear">مسح</button>
+                <button class="pin-btn">0</button>
+                <button class="pin-btn close-btn" id="pinClose">إغلاق</button>
+            </div>
+            <p class="pin-error" id="pinError">الرمز غير صحيح، حاول مجدداً!</p>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="admin-view" id="adminView">
+        <header class="admin-header">
+            <button class="back-btn" id="backToStudentBtn">➔ العودة لشاشة الطلاب</button>
+            <h2>لوحة التحكم والمتابعة 📊</h2>
+        </header>
+
+        <div class="admin-content">
+            <!-- Filter & Controls -->
+            <section class="controls-panel">
+                <div class="control-group">
+                    <label for="dateFilter">اختر التاريخ:</label>
+                    <input type="date" id="dateFilter">
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-export" id="exportCsvBtn">تصدير البيانات (CSV) 📥</button>
+                    <button class="btn btn-danger" id="resetDataBtn">إعادة تعيين البيانات 🗑️</button>
+                </div>
+            </section>
+
+            <!-- Key Stats Cards -->
+            <section class="stats-summary">
+                <div class="stat-card">
+                    <h4>إجمالي المشاركين اليوم 👥</h4>
+                    <p class="stat-value" id="statTotalToday">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>الحالة الأكثر شيوعاً اليوم 🌟</h4>
+                    <p class="stat-value" id="statTopMood">لا يوجد</p>
+                </div>
+                <div class="stat-card">
+                    <h4>نسبة المشاركة الإيجابية 👍</h4>
+                    <p class="stat-value" id="statPositiveRate">0%</p>
+                </div>
+            </section>
+
+            <!-- Dashboard Layout (Chart & Log) -->
+            <div class="dashboard-grid">
+                <!-- Charts Area -->
+                <section class="chart-section">
+                    <h3>توزيع الحالات النفسية للطلاب</h3>
+                    <div class="custom-chart" id="customChart">
+                        <!-- Custom styled bars will be generated here -->
+                        <div class="no-data-msg" id="chartNoData">لا توجد بيانات مسجلة لهذا اليوم.</div>
+                    </div>
+                </section>
+
+                <!-- Detailed logs -->
+                <section class="logs-section">
+                    <h3>سجل المشاركات التفصيلي</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الوقت</th>
+                                    <th>الحالة المسجلة</th>
+                                    <th>النوع (نفسي/اجتماعي)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsTableBody">
+                                <tr>
+                                    <td colspan="3" class="text-center">لا توجد بيانات مسجلة.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
